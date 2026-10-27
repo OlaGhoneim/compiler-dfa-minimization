@@ -8,7 +8,7 @@ void MinimizedDFA::run(const string &states) {
     print();
 }
 
-vector<State> MinimizedDFA::getStates(const string &states) {
+vector<Node> MinimizedDFA::getStates(const string &states) {
 
 }
 
@@ -20,7 +20,7 @@ void MinimizedDFA::iterations() {
 
 }
 
-vector<State> MinimizedDFA::getNewStates() {
+vector<Node> MinimizedDFA::getNewStates() {
 
 }
 
