@@ -38,10 +38,8 @@ using DFATable = map<pair<vector<int>, char>, vector<int>>;
 class MinimizedDFA {
 private:
     int states_size;
-    int sigma_size;
     DFATable DFA;
     DFATable MinDFA;
-    vector<char> sigma;
     map<pair<int, int>, map<char, vector<pair<int, int>>>> preprocess;
     map<pair<int, int>, int> table;
 
