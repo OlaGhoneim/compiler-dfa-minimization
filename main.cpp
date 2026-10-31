@@ -4,7 +4,7 @@
 int main() {
     string states = "";
 
-    MinimizedDFA minimizedDfa;
+    MinimizedDFA minimizedDfa(5);
     minimizedDfa.run(states);
 
     return 0;
