@@ -1,6 +1,6 @@
 #ifndef MINIMIZEDDFA_H
 #define MINIMIZEDDFA_H
-
+#include <set>
 #include <vector>
 #include <string>
 #include <map>
@@ -42,6 +42,7 @@ private:
     DFATable MinDFA;
     map<pair<int, int>, map<char, vector<pair<int, int>>>> preprocess;
     map<pair<int, int>, int> table;
+    set<char> alphabet;
 
 public:
     MinimizedDFA(int states_size) : states_size(states_size) {}

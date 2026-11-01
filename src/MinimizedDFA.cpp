@@ -15,18 +15,16 @@ DFATable MinimizedDFA::getStates(const string &states) {
     int counter = 0;
     vector<int> current_state(1), next_state(1);
     char input;
-    for (int i = 0; i < states.size(); i++)
-    {
-
-        if(states[i] == '\n' || states[i] == ' ' || states[i] == '{' || states[i] == '}')
+    for (int i = 0; i < states.size(); i++) {
+        if (states[i] == '\n' || states[i] == ' ' || states[i] == '{' || states[i] == '}')
             continue;
-        if(counter%3 == 0)
+        if (counter % 3 == 0)
             current_state[0] = stoi(string(1, states[i]));
-        else if(counter%3 == 1)
+        else if (counter % 3 == 1)
             next_state[0] = stoi(string(1, states[i]));
-        else if(counter%3 == 2)
-        {
+        else if (counter % 3 == 2) {
             input = states[i];
+            alphabet.insert(input);
             ans[{current_state, input}] = next_state;
         }
         counter++;
@@ -35,31 +33,26 @@ DFATable MinimizedDFA::getStates(const string &states) {
 }
 
 void MinimizedDFA::processing() {
-    for (int i=0;i<states_size;i++) {
-        for (int j=i+1;j<states_size;j++) {
-            for (char c='a';c<='z';c++) {
-                //map<pair<vector<int>, char>, vector<int>>;
-                //  map<pair<int, int>, map<char, vector<pair<int, int>>>> preprocess;
+    for (int i = 0; i < states_size; i++) {
+        for (int j = i + 1; j < states_size; j++) {
+            for (char c : alphabet) {
+                auto itI = DFA.find({{i}, c});
+                auto itJ = DFA.find({{j}, c});
 
-               if (DFA.find({{i},c})!=DFA.end() && DFA.find({{j},c})!=DFA.end()) {
-                   vector<int> fromI= DFA[{{i},c}];
-                   vector<int> fromJ= DFA[{{j},c}];
+                if (itI == DFA.end() || itJ == DFA.end())
+                    continue;
 
-                   for (auto k:fromI) {
-                       for (auto l:fromJ) {
-                           preprocess[{k,l}][c].push_back({i,j});
+                int fromI = itI->second[0];
+                int fromJ = itJ->second[0];
 
-                       }
-                   }
-               }
+                preprocess[{fromI, fromJ}][c].push_back({i, j});
             }
         }
     }
-
 }
 
-void MinimizedDFA::iterations() {
 
+void MinimizedDFA::iterations() {
 }
 
 DFATable MinimizedDFA::getNewStates() {
@@ -76,7 +69,7 @@ DFATable MinimizedDFA::getNewStates() {
         }
     }
 
-    vector<vector<int>> eq(states_size);
+    vector<vector<int> > eq(states_size);
     for (int i = 0; i < states_size; ++i) {
         int parent = dsu.find(i);
         eq[parent].push_back(i);
@@ -102,32 +95,27 @@ DFATable MinimizedDFA::getNewStates() {
 }
 
 void MinimizedDFA::print() {
-    for(auto node : MinDFA){
+    for (auto node: MinDFA) {
         cout << "{";
-        for(int i=0 ; i < node.first.first.size(); i++){
-            cout<<node.first.first[i];
-            if (i != node.first.first.size() -1){
-                cout << "," ;
+        for (int i = 0; i < node.first.first.size(); i++) {
+            cout << node.first.first[i];
+            if (i != node.first.first.size() - 1) {
+                cout << ",";
             }
-
         }
         cout << "}";
-    
+
 
         cout << " {";
-        for(int i=0 ; i < node.second.size(); i++){
-            cout<<node.second[i];
-            if (i != node.second.size() -1){
-                cout << "," ;
+        for (int i = 0; i < node.second.size(); i++) {
+            cout << node.second[i];
+            if (i != node.second.size() - 1) {
+                cout << ",";
             }
-
-
         }
         cout << "}";
-    
 
-     
-     cout <<" " << node.first.second <<"\n" ;
+
+        cout << " " << node.first.second << "\n";
     }
-
 }
