@@ -80,5 +80,32 @@ DFATable MinimizedDFA::getNewStates() {
 }
 
 void MinimizedDFA::print() {
+    for(auto node : MinDFA){
+        cout << "{";
+        for(int i=0 ; i < node.first.first.size(); i++){
+            cout<<node.first.first[i];
+            if (i != node.first.first.size() -1){
+                cout << "," ;
+            }
+
+        }
+        cout << "}";
+    
+
+        cout << " {";
+        for(int i=0 ; i < node.second.size(); i++){
+            cout<<node.second[i];
+            if (i != node.second.size() -1){
+                cout << "," ;
+            }
+
+
+        }
+        cout << "}";
+    
+
+     
+     cout <<" " << node.first.second <<"\n" ;
+    }
 
 }
