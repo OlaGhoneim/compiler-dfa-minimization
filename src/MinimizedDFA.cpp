@@ -47,7 +47,8 @@ void MinimizedDFA::processing() {
 
                    for (auto k:fromI) {
                        for (auto l:fromJ) {
-                           preprocess[{i,j}][c].push_back({k,l});
+                           preprocess[{k,l}][c].push_back({i,j});
+
                        }
                    }
                }
