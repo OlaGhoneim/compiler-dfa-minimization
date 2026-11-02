@@ -2,7 +2,8 @@
 
 #include <iostream>
 
-void MinimizedDFA::run(const string &states) {
+void MinimizedDFA::run(const string &states, vector<bool> acc) {
+    acc_states = acc; 
     DFA = getStates(states);
     processing();
     iterations();
@@ -16,7 +17,7 @@ DFATable MinimizedDFA::getStates(const string &states) {
     vector<int> current_state(1), next_state(1);
     char input;
     for (int i = 0; i < states.size(); i++) {
-        if (states[i] == '\n' || states[i] == ' ' || states[i] == '{' || states[i] == '}')
+        if (states[i] == '\n' || states[i] == ' ' || states[i] == '{' || states[i] == '}' || states[i] == ',')
             continue;
         if (counter % 3 == 0)
             current_state[0] = stoi(string(1, states[i]));

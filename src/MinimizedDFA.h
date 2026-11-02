@@ -43,10 +43,11 @@ private:
     map<pair<int, int>, map<char, vector<pair<int, int>>>> preprocess;
     map<pair<int, int>, int> table;
     set<char> alphabet;
+    vector<bool> acc_states; 
 
 public:
     MinimizedDFA(int states_size) : states_size(states_size) {}
-    void run(const string &);
+    void run(const string &, vector<bool>);
     DFATable getStates(const string &);
     void processing();
     void iterations();
