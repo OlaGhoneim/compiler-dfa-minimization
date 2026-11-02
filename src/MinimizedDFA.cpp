@@ -54,6 +54,27 @@ void MinimizedDFA::processing() {
 
 
 void MinimizedDFA::iterations() {
+    for (int i = 0; i < states_size; i++)
+        for (int j = i + 1; j < states_size; j++)
+            table[{i, j}] = (acc_states[i] == acc_states[j]) ? 1 : 0;
+
+    map<pair<int, int>, int> prev;
+    do {
+        prev = table;
+        for (auto &entry : prev) {
+            if (entry.second != 0) continue;
+            int a = entry.first.first, b = entry.first.second;
+
+            // check both orders because preprocess keys not normalized
+            for (auto key : {make_pair(a, b), make_pair(b, a)}) {
+                auto it = preprocess.find(key);
+                if (it == preprocess.end()) continue;
+                for (auto &byChar : it->second)
+                    for (auto &src : byChar.second)
+                        table[src] = 0;
+            }
+        }
+    } while (table != prev);
 }
 
 DFATable MinimizedDFA::getNewStates() {
