@@ -65,7 +65,6 @@ void MinimizedDFA::iterations() {
             if (entry.second != 0) continue;
             int a = entry.first.first, b = entry.first.second;
 
-            // check both orders because preprocess keys not normalized
             for (auto key : {make_pair(a, b), make_pair(b, a)}) {
                 auto it = preprocess.find(key);
                 if (it == preprocess.end()) continue;
