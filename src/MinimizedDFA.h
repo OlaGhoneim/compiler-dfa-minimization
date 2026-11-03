@@ -1,5 +1,6 @@
 #ifndef MINIMIZEDDFA_H
 #define MINIMIZEDDFA_H
+
 #include <set>
 #include <vector>
 #include <string>
@@ -8,20 +9,23 @@
 #include <unordered_map>
 using namespace std;
 
-struct DSU {
+struct DSU
+{
     vector<int> parent, size;
 
-    DSU(int n) : parent(n), size(n, 1) {
+    DSU(int n) : parent(n), size(n, 1)
+    {
         iota(parent.begin(), parent.end(), 0);
     }
 
-    int find(int x) {
-        if (parent[x] != x)
-            parent[x] = find(parent[x]);
+    int find(int x)
+    {
+        if (parent[x] != x) parent[x] = find(parent[x]);
         return parent[x];
     }
 
-    bool join(int x, int y) {
+    bool join(int x, int y)
+    {
         x = find(x);
         y = find(y);
         if (x == y) return false;
@@ -35,7 +39,8 @@ struct DSU {
 
 using DFATable = map<pair<vector<int>, char>, vector<int>>;
 
-class MinimizedDFA {
+class MinimizedDFA
+{
 private:
     int states_size;
     DFATable DFA;
@@ -43,11 +48,11 @@ private:
     map<pair<int, int>, map<char, vector<pair<int, int>>>> preprocess;
     map<pair<int, int>, int> table;
     set<char> alphabet;
-    vector<bool> acc_states; 
+    vector<bool> acc_states;
 
 public:
     MinimizedDFA(int states_size) : states_size(states_size) {}
-    void run(const string &, vector<bool>);
+    void run(const string &, const vector<bool> &);
     DFATable getStates(const string &);
     void processing();
     void iterations();
