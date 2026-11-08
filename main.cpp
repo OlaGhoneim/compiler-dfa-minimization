@@ -1,8 +1,7 @@
 #include <iostream>
 #include "src/MinimizedDFA.h"
 
-int main()
-{
+int main() {
     cout << "Test Case 1 : \n";
     string states = "{0} {1} l, {1} {2} l, {1} {3} d, {2} {2} l, {2} {3} d, {3} {2} l, {3} {3} d";
     vector<bool> acceptance_states = {false, true, true, true};
@@ -26,6 +25,12 @@ int main()
     vector<bool> acceptance_states4 = {false, false, false, false, true, true};
     MinimizedDFA minimizedDfa4(6);
     minimizedDfa4.run(states4, acceptance_states4);
+
+    cout << "\nTest Case 5 : \n";
+    string states5 = "{0} {1} a, {0} {2} b, {1} {2} b, {2} {2} b";
+    vector<bool> acceptance_states5 = {true, true, true};
+    MinimizedDFA minimizedDfa5(3);
+    minimizedDfa5.run(states5, acceptance_states5);
 
     return 0;
 }
